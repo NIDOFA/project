@@ -30,22 +30,75 @@ body {
 
 .header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
   animation: fadeInDown 0.8s ease-out;
 }
 
+.game-active-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  gap: 18px;
+}
+
+.title-section {
+  flex: 1;
+  text-align: center;
+}
+
+.game-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4.5px;
+  min-width: 180px;
+}
+
+.back-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 10.8px 18px;
+  border-radius: 10.8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.855rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  align-self: flex-start;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(-3px);
+}
+
+.game-mode-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 4.5px;
+}
+
+.current-turn {
+  font-size: 0.855rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
 .title {
-  font-size: 3rem;
+  font-size: 2.7rem;
   font-weight: 800;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
+  gap: 13.5px;
 }
 
 .title-icon {
@@ -53,7 +106,7 @@ body {
 }
 
 .subtitle {
-  font-size: 1.1rem;
+  font-size: 0.99rem;
   color: #a0a0a0;
   font-weight: 300;
 }
@@ -90,35 +143,55 @@ body {
 /* Responsive design */
 @media (max-width: 768px) {
   .title {
-    font-size: 2.2rem;
-    gap: 10px;
+    font-size: 1.98rem;
+    gap: 9px;
   }
 
   .container {
-    padding: 0 20px;
+    padding: 0 18px;
   }
 
   .app {
-    padding: 20px 0;
+    padding: 18px 0;
+  }
+
+  .game-active-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 13.5px;
+  }
+
+  .game-status {
+    align-items: center;
+    min-width: auto;
   }
 }
 
 @media (max-width: 480px) {
   .title {
-    font-size: 1.8rem;
+    font-size: 1.62rem;
     flex-direction: column;
-    gap: 5px;
+    gap: 4.5px;
   }
 
   .title-icon {
-    font-size: 0.8em;
+    font-size: 0.72em;
   }
 
   .container {
-    padding: 0 15px;
+    padding: 0 13.5px;
   }
 
   .app {
-    padding: 15px 0;
+    padding: 13.5px 0;
+  }
+
+  .game-mode-title {
+    font-size: 0.9rem;
+  }
+
+  .current-turn {
+    font-size: 0.765rem;
   }
 }

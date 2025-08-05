@@ -34,6 +34,12 @@
   flex: 1;
 }
 
+.current-player-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
 .mode-title {
   font-size: 1.5rem;
   font-weight: 600;
@@ -49,32 +55,32 @@
 .scores {
   display: flex;
   justify-content: center;
-  gap: 40px;
-  margin-bottom: 40px;
+  gap: 36px;
+  margin-bottom: 36px;
   flex-wrap: wrap;
 }
 
 .score-item {
   text-align: center;
   background: rgba(255, 255, 255, 0.05);
-  padding: 15px 25px;
-  border-radius: 15px;
+  padding: 13.5px 22.5px;
+  border-radius: 13.5px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
-  min-width: 100px;
+  min-width: 90px;
 }
 
 .score-label {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.81rem;
   color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 8px;
+  margin-bottom: 7.2px;
   font-weight: 500;
 }
 
 .score-value {
   display: block;
-  font-size: 1.8rem;
+  font-size: 1.62rem;
   font-weight: 700;
   background: linear-gradient(135deg, #667eea, #764ba2);
   -webkit-background-clip: text;
@@ -84,17 +90,17 @@
 
 .board-wrapper {
   position: relative;
-  max-width: 400px;
+  max-width: 360px;
   margin: 0 auto;
 }
 
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 7.2px;
   background: rgba(255, 255, 255, 0.05);
-  padding: 20px;
-  border-radius: 20px;
+  padding: 18px;
+  border-radius: 18px;
   border: 2px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   transition: all 0.3s ease;
@@ -108,9 +114,9 @@
   aspect-ratio: 1;
   background: rgba(255, 255, 255, 0.08);
   border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 15px;
+  border-radius: 13.5px;
   cursor: pointer;
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -170,31 +176,31 @@
 .result-content {
   text-align: center;
   background: rgba(255, 255, 255, 0.1);
-  padding: 30px;
-  border-radius: 20px;
+  padding: 27px;
+  border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
 }
 
 .result-title {
-  font-size: 1.5rem;
-  margin-bottom: 25px;
+  font-size: 1.35rem;
+  margin-bottom: 22.5px;
   font-weight: 600;
 }
 
 .result-actions {
   display: flex;
-  gap: 15px;
+  gap: 13.5px;
   justify-content: center;
   flex-wrap: wrap;
 }
 
 .play-again-btn, .reset-scores-btn {
-  padding: 12px 24px;
+  padding: 10.8px 21.6px;
   border: none;
-  border-radius: 12px;
+  border-radius: 10.8px;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -242,29 +248,34 @@
   .game-header {
     flex-direction: column;
     text-align: center;
+    gap: 10px;
   }
-  
+
+  .current-player-indicator {
+    justify-content: center;
+  }
+
   .scores {
     gap: 20px;
   }
-  
+
   .score-item {
     padding: 12px 20px;
     min-width: 80px;
   }
-  
+
   .board {
     padding: 15px;
   }
-  
+
   .cell {
     font-size: 2rem;
   }
-  
+
   .result-actions {
     flex-direction: column;
   }
-  
+
   .play-again-btn, .reset-scores-btn {
     width: 100%;
   }

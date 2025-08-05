@@ -3,7 +3,7 @@ import { io } from 'socket.io-client'
 import { playSound } from '../utils/sounds'
 import './OnlineGame.css'
 
-const OnlineGame = ({ onBack }) => {
+const OnlineGame = ({ onBack, updateGameState }) => {
   const [socket, setSocket] = useState(null)
   const [nickname, setNickname] = useState('')
   const [isConnected, setIsConnected] = useState(false)
@@ -80,6 +80,19 @@ const OnlineGame = ({ onBack }) => {
     }
   }, [playerSymbol])
 
+  // Update parent state when local state changes
+  useEffect(() => {
+    if (updateGameState) {
+      updateGameState({
+        currentPlayer,
+        gameOver: gameState === 'finished',
+        onlineState: gameState,
+        opponent,
+        playerSymbol
+      })
+    }
+  }, [currentPlayer, gameState, opponent, playerSymbol, updateGameState])
+
   const handleJoinGame = (e) => {
     e.preventDefault()
     if (!nickname.trim()) {
@@ -137,12 +150,6 @@ const OnlineGame = ({ onBack }) => {
 
   return (
     <div className="online-game">
-      <div className="online-header">
-        <button className="back-button" onClick={onBack}>
-          ← Back to Menu
-        </button>
-        <h2 className="online-title">🌐 Online Match</h2>
-      </div>
 
       {gameState === 'lobby' && (
         <div className="lobby">
@@ -191,12 +198,6 @@ const OnlineGame = ({ onBack }) => {
                 <span className="player-name">{opponent} ({playerSymbol === 'X' ? 'O' : 'X'})</span>
               </div>
             </div>
-            
-            {gameState === 'playing' && (
-              <p className="turn-indicator">
-                {currentPlayer === playerSymbol ? 'Your turn' : `${opponent}'s turn`}
-              </p>
-            )}
           </div>
 
           <div className="board-wrapper">

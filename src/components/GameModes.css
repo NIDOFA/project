@@ -4,17 +4,17 @@
 
 .modes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 25px;
-  padding: 20px 0;
+  grid-template-columns: repeat(auto-fit, minmax(252px, 1fr));
+  gap: 22.5px;
+  padding: 18px 0;
 }
 
 .mode-card {
   position: relative;
   background: rgba(255, 255, 255, 0.05);
   border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 40px 30px;
+  border-radius: 18px;
+  padding: 36px 27px;
   text-align: center;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -52,9 +52,9 @@
 }
 
 .mode-icon {
-  font-size: 3rem;
-  margin-bottom: 20px;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  font-size: 2.7rem;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 3.6px 7.2px rgba(0, 0, 0, 0.3));
   transition: transform 0.3s ease;
 }
 
@@ -63,14 +63,14 @@
 }
 
 .mode-title {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
   color: white;
 }
 
 .mode-description {
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.7);
   font-weight: 300;
   line-height: 1.5;

@@ -3,13 +3,24 @@ import { checkWinner, getAvailableMoves, makeAIMove } from '../utils/gameLogic'
 import { playSound } from '../utils/sounds'
 import './GameBoard.css'
 
-const GameBoard = ({ mode, onBack }) => {
+const GameBoard = ({ mode, onBack, updateGameState }) => {
   const [board, setBoard] = useState(Array(9).fill(null))
   const [currentPlayer, setCurrentPlayer] = useState('X')
   const [winner, setWinner] = useState(null)
   const [gameOver, setGameOver] = useState(false)
   const [scores, setScores] = useState({ X: 0, O: 0, draws: 0 })
   const [isAIThinking, setIsAIThinking] = useState(false)
+
+  // Update parent state when local state changes
+  useEffect(() => {
+    if (updateGameState) {
+      updateGameState({
+        currentPlayer,
+        gameOver,
+        isAIThinking
+      })
+    }
+  }, [currentPlayer, gameOver, isAIThinking, updateGameState])
 
   const handleCellClick = useCallback((index) => {
     if (board[index] || gameOver || (mode === 'bot' && currentPlayer === 'O') || isAIThinking) {
@@ -89,21 +100,6 @@ const GameBoard = ({ mode, onBack }) => {
 
   return (
     <div className="game-board-container">
-      <div className="game-header">
-        <button className="back-button" onClick={onBack}>
-          ← Back to Menu
-        </button>
-        <div className="game-info">
-          <h2 className="mode-title">
-            {mode === 'bot' ? '🤖 vs AI Bot' : '👥 Local Match'}
-          </h2>
-          {!gameOver && (
-            <p className="current-player">
-              {isAIThinking ? '🤖 AI is thinking...' : `Player ${currentPlayer}'s turn`}
-            </p>
-          )}
-        </div>
-      </div>
 
       <div className="scores">
         <div className="score-item">
